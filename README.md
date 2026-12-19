@@ -23,6 +23,10 @@ Open **Headlines → Check for updates**. If a newer version is available, tap *
 
 The app checks the stable GitHub release, file size, SHA-256 digest when available, package ID, increasing version code and signing certificate. It never needs your GitHub login. Keep the installed version if a file fails verification.
 
+## Typography
+
+The settings screen bundles Latin subsets of [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) under the [SIL Open Font License](app/src/main/assets/licenses/google-sans/OFL.txt). The home screen widget asks Android for the installed `google-sans` family. If the launcher cannot use that family, Android falls back to its default sans serif. Text stays readable by accessibility services and follows the phone’s font size.
+
 ## Development
 
 Use JDK 17, Android SDK 36 and build tools 35.0.0. Run `./gradlew testDebugUnitTest assembleDebug` for development. Debug builds use a different certificate and cannot update a release installation.

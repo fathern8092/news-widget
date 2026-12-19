@@ -1,0 +1,12 @@
+<resources>
+    <!-- Launchers inflate RemoteViews in a restricted context. Request the installed family
+         by name and let Android use the default sans face where Google Sans is unavailable. -->
+    <style name="WidgetBody">
+        <item name="android:fontFamily">google-sans</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="WidgetHeading" parent="WidgetBody">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="WidgetTime" parent="WidgetBody"/>
+</resources>

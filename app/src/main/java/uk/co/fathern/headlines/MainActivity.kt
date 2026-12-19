@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
@@ -125,7 +124,10 @@ class MainActivity : Activity() {
             addView(View(context).apply { setBackgroundResource(R.drawable.flag) }, dp(5), dp(50))
             addView(column().apply {
                 setPadding(dp(13), 0, dp(6), 0)
-                addView(label("Headlines", 34).apply { typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD) })
+                addView(label("Headlines", 34).apply {
+                    typeface = resources.getFont(R.font.google_sans_semibold)
+                    letterSpacing = -0.03f
+                })
                 addView(label("BBC News · Top Stories", 14, R.color.muted))
             }, weight())
             if (!narrow) addView(pin)
@@ -135,9 +137,8 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.group(title: String, block: LinearLayout.() -> Unit) {
-        addView(label(title.uppercase(), 12, R.color.muted).apply {
-            letterSpacing = 0.11f
-            typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        addView(label(title, 15, R.color.muted).apply {
+            typeface = resources.getFont(R.font.google_sans_medium)
             setPadding(dp(3), dp(26), 0, dp(9))
         })
         addView(column().apply {
@@ -154,6 +155,7 @@ class MainActivity : Activity() {
         )
         addView(Switch(context).apply {
             text = title
+            typeface = resources.getFont(R.font.google_sans_regular)
             setTextColor(getColor(R.color.ink))
             textSize = 16f
             minHeight = dp(54)
@@ -197,6 +199,7 @@ class MainActivity : Activity() {
     private fun weight() = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
     private fun label(value: String, size: Int, colour: Int = R.color.ink) = TextView(this).apply {
         text = value
+        typeface = resources.getFont(R.font.google_sans_regular)
         textSize = size.toFloat()
         setTextColor(getColor(colour))
     }
@@ -207,6 +210,7 @@ class MainActivity : Activity() {
     private fun ripple(colour: Int) = RippleDrawable(ColorStateList.valueOf(0x22000000), shape(colour, 10), null)
     private fun button(title: String, action: () -> Unit) = Button(this).apply {
         text = title
+        typeface = resources.getFont(R.font.google_sans_medium)
         setAllCaps(false)
         textSize = 14f
         letterSpacing = 0f

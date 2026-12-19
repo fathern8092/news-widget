@@ -9,7 +9,7 @@
         <ListView android:id="@+id/stories" android:layout_width="match_parent"
             android:layout_height="match_parent" android:divider="@null" android:dividerHeight="0dp"
             android:scrollbars="none" android:scrollingCache="false"/>
-        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent"
+        <TextView android:id="@+id/empty" style="@style/WidgetBody" android:layout_width="match_parent" android:layout_height="match_parent"
             android:text="@string/loading" android:padding="16dp" android:gravity="center"
             android:textColor="@color/muted" android:textSize="15sp"/>
     </FrameLayout>
