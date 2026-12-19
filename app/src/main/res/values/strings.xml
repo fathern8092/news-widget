@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Headlines</string>
+    <string name="widget_description">BBC News top stories with photos and summaries</string>
+    <string name="source">BBC News</string>
+    <string name="refresh">Refresh stories</string>
+    <string name="settings">Widget settings and updates</string>
+    <string name="loading">Getting top stories…</string>
+    <string name="retry">Couldn’t load BBC News. Tap refresh to try again.</string>
+</resources>

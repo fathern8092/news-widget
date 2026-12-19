@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/story"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingHorizontal="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="top" android:paddingVertical="13dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView android:id="@+id/headline" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif" android:textStyle="bold" android:textSize="16sp"
+                android:textColor="@color/ink" android:letterSpacing="-0.015"
+                android:includeFontPadding="false" android:lineSpacingExtra="1dp"/>
+            <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/muted" android:layout_marginTop="5dp" android:textSize="13sp"
+                android:includeFontPadding="false" android:maxLines="3" android:ellipsize="end"
+                android:lineSpacingExtra="1dp"/>
+            <TextView android:id="@+id/age" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:includeFontPadding="false" android:textSize="11sp" android:layout_marginTop="7dp"
+                android:textColor="@color/muted" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/photo" android:layout_width="96dp" android:layout_height="77dp"
+            android:layout_marginStart="13dp" android:layout_marginTop="2dp" android:scaleType="centerCrop"
+            android:importantForAccessibility="no" android:background="@drawable/photo_mask"
+            android:clipToOutline="true"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/rule"/>
+</LinearLayout>

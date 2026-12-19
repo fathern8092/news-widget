@@ -1,0 +1,10 @@
+<resources>
+    <color name="paper">#1C1D20</color>
+    <color name="ink">#F6F5F3</color>
+    <color name="muted">#BCC0C7</color>
+    <color name="rule">#36383D</color>
+    <color name="accent">#FF94A0</color>
+    <color name="canvas">#101113</color>
+    <color name="soft">#4E212B</color>
+    <bool name="light_system">false</bool>
+</resources>

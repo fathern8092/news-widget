@@ -1,0 +1,29 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'uk.co.fathern.headlines'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'uk.co.fathern.headlines'
+        minSdk 26
+        targetSdk 36
+        versionCode = (System.getenv('HEADLINES_VERSION') ?: '1').toInteger()
+        versionName = "1.0.${versionCode}"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    testOptions.unitTests.includeAndroidResources = true
+}
+dependencies {
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'androidx.work:work-runtime:2.10.2'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+    testImplementation 'org.robolectric:robolectric:4.15.1'
+}

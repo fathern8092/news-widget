@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/paper">
+    <include layout="@layout/masthead"/>
+    <include layout="@layout/preview_row"/>
+    <include layout="@layout/preview_row"/>
+    <include layout="@layout/preview_row"/>
+    <include layout="@layout/preview_row"/>
+    <include layout="@layout/preview_row"/>
+</LinearLayout>

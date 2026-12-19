@@ -1,0 +1,85 @@
+name: Publish Headlines
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HEADLINES_VERSION: ${{ github.run_number }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'fathern8092/news-widget'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test and assemble release
+        run: bash gradlew --no-daemon testDebugUnitTest assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: publish-headlines
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+          path: unsigned
+      - name: Check signing tools
+        run: |
+          if ! /usr/bin/python3 -c 'import cryptography.x509'; then
+            sudo apt-get update && sudo apt-get install -y python3-cryptography
+          fi
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;35.0.0'
+          fi
+      - name: Check package, sign and verify
+        env:
+          HEADLINES_SIGNING_KEY: ${{ secrets.HEADLINES_SIGNING_KEY }}
+        run: /usr/bin/python3 -I .github/sign.py
+      - name: Publish the APK and its SHA-256 checksum together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Skipping a superseded commit."
+            exit 0
+          fi
+          latest=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName // ""')
+          if [[ "$latest" =~ ^v1\.0\.([0-9]+)$ ]] && (( BASH_REMATCH[1] >= HEADLINES_VERSION )); then
+            echo "This version or a newer release is already published."
+            exit 0
+          fi
+          tag="v1.0.$HEADLINES_VERSION"
+          sha256sum Headlines.apk > Headlines.apk.sha256
+          gh release create "$tag" Headlines.apk Headlines.apk.sha256 --draft \
+            --target "$GITHUB_SHA" --title "Headlines $tag" \
+            --notes "Install Headlines.apk on Android 8 or later. Open Headlines and tap Add widget. Existing installations can check for updates in the app."
+          gh release edit "$tag" --draft=false --latest

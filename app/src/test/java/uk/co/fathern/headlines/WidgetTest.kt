@@ -1,0 +1,69 @@
+package uk.co.fathern.headlines
+
+import android.appwidget.AppWidgetHostView
+import android.content.Context
+import android.view.View
+import android.widget.*
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w412dp-h915dp-xxhdpi")
+class WidgetTest {
+    private val context: Context get() = RuntimeEnvironment.getApplication()
+    private val story = Story("A news headline", "https://www.bbc.co.uk/news/articles/abc123",
+        1000000, null, "The summary gives a little more detail.")
+    private fun inflate(view: RemoteViews) = view.apply(context, AppWidgetHostView(context))
+
+    @Test fun settingsLaunchWithDefaultOptions() {
+        // Robolectric skips automatic startup providers for this application.
+        if (!androidx.work.WorkManager.isInitialized()) {
+            androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().build())
+        }
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val root = controller.get().findViewById<FrameLayout>(android.R.id.content)
+            val hits = arrayListOf<View>()
+            root.findViewsWithText(hits, "Check for updates", View.FIND_VIEWS_WITH_TEXT)
+            assertEquals(1, hits.size)
+            assertEquals(30, WidgetSettings.interval(context))
+            assertTrue(WidgetSettings.photos(context))
+            assertTrue(WidgetSettings.summaries(context))
+            hits.clear()
+            root.findViewsWithText(hits, "Manual", View.FIND_VIEWS_WITH_TEXT)
+            hits.single().performClick()
+            assertEquals(0, WidgetSettings.interval(context))
+        } finally { controller.pause().stop().destroy() }
+    }
+
+    @Test fun widgetInflatesAsRemoteViewsWithAnEmptyAndAPopulatedList() {
+        val empty = inflate(NewsWidget.views(context, emptyList(), true))
+        assertNotNull(empty.findViewById<TextView>(R.id.empty))
+        val items = listOf(story, story.copy(url = story.url + "2"))
+        val widget = inflate(NewsWidget.views(context, items, false))
+        assertEquals(2, widget.findViewById<ListView>(R.id.stories).adapter.count)
+        assertEquals("BBC News", widget.findViewById<TextView>(R.id.source).text.toString())
+    }
+
+    @Test fun rowsHandleMissingPhotosAndSummaryToggle() {
+        val first = inflate(NewsWidget.row(context, story, false))
+        assertEquals(story.title, first.findViewById<TextView>(R.id.headline).text.toString())
+        assertEquals(View.GONE, first.findViewById<ImageView>(R.id.photo).visibility)
+        assertEquals(story.summary, first.findViewById<TextView>(R.id.summary).text.toString())
+        WidgetSettings.setSummaries(context, false)
+        val second = inflate(NewsWidget.row(context, story, false))
+        assertEquals(View.GONE, second.findViewById<TextView>(R.id.summary).visibility)
+    }
+
+    @Test fun relativeAgeAndManualTime() {
+        assertEquals("Just now", NewsWidget.age(100, 100, false))
+        assertEquals("1h ago", NewsWidget.age(100, 3600100, false))
+        assertEquals("", NewsWidget.age(0, 100, false))
+        assertTrue(NewsWidget.age(100, 3600100, true).contains("·"))
+    }
+}
