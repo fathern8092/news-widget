@@ -5,6 +5,7 @@
     <color name="rule">#DFE0E2</color>
     <color name="accent">#B51D32</color>
     <color name="brand">#B51D32</color>
+    <color name="launcher_red">#AE0521</color>
     <color name="action">@color/brand</color>
     <color name="on_action">@android:color/white</color>
     <color name="canvas">#F1F1EF</color>

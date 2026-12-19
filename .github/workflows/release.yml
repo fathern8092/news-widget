@@ -80,6 +80,6 @@ jobs:
           tag="v1.0.$HEADLINES_VERSION"
           sha256sum Headlines.apk > Headlines.apk.sha256
           gh release create "$tag" Headlines.apk Headlines.apk.sha256 --draft \
-            --target "$GITHUB_SHA" --title "Headlines $tag" \
-            --notes "Install Headlines.apk on Android 8 or later. Open Headlines and tap Add widget. Existing installations can check for updates in the app."
+            --target "$GITHUB_SHA" --title "News Widget $tag" \
+            --notes "Install Headlines.apk on Android 8 or later. Open News Widget and tap Add widget. Existing installations can check for updates in the app."
           gh release edit "$tag" --draft=false --latest

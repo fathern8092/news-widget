@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Headlines</string>
+    <string name="app_name">News Widget</string>
     <string name="widget_description">BBC News top stories with photos and summaries</string>
     <string name="source">BBC News</string>
     <string name="refresh">Refresh stories</string>

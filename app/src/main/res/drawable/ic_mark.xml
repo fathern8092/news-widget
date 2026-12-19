@@ -1,3 +1,34 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M29,30h50v7h-50z M29,43h21v22h-21z M56,43h23v5h-23z M56,51.5h23v5h-23z M56,60h23v5h-23z M29,71h50v6h-50z"/>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1560" android:viewportHeight="1560">
+    <!-- Keep the corner marks inside the 66dp adaptive icon safe circle. -->
+    <group android:translateX="140" android:translateY="140">
+        <path android:strokeColor="#F77C65" android:strokeWidth="19" android:strokeLineCap="round"
+            android:pathData="M286,437 V377 A91,91 0,0 1,377 286 H433
+                              M847,286 H903 A91,91 0,0 1,994 377 V437
+                              M994,843 V903 A91,91 0,0 1,903 994 H847
+                              M433,994 H377 A91,91 0,0 1,286 903 V843"/>
+        <path android:fillColor="#330F0009"
+            android:pathData="M388,334 H892 Q964,334 964,406 V902 Q964,974 892,974 H388 Q316,974 316,902 V406 Q316,334 388,334 Z"/>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M388,320 H892 A68,68 0,0 1,960 388 V892 A68,68 0,0 1,892 960 H388 A68,68 0,0 1,320 892 V388 A68,68 0,0 1,388 320 Z"/>
+
+        <!-- BBC tiles -->
+        <path android:fillColor="@color/launcher_red"
+            android:pathData="M400,408 h141 v142 h-141 Z M569.5,408 h141 v142 h-141 Z M739,408 h141 v142 h-141 Z"/>
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="@string/launcher_letters"/>
+
+        <!-- Story lines and broadcast signal -->
+        <path android:fillColor="#D34150"
+            android:pathData="M418,613 H862 Q880,613 880,631 V659 Q880,677 862,677 H418 Q400,677 400,659 V631 Q400,613 418,613 Z"/>
+        <path android:fillColor="#F67E68"
+            android:pathData="M418,710 H766 Q784,710 784,728 V756 Q784,774 766,774 H418 Q400,774 400,756 V728 Q400,710 418,710 Z"/>
+        <path android:fillColor="#FBB997"
+            android:pathData="M418,808 H674 Q692,808 692,826 V854 Q692,872 674,872 H418 Q400,872 400,854 V826 Q400,808 418,808 Z"/>
+        <path android:fillColor="#F67E68" android:pathData="M816,840 a14,14 0,1 0,28 0 a14,14 0,1 0,-28 0"/>
+        <path android:strokeColor="#F67E68" android:strokeWidth="10" android:strokeLineCap="round"
+            android:pathData="M793,805 A51,51 0,0 0,793 875 M807,819 A31,31 0,0 0,807 861
+                              M853,819 A31,31 0,0 1,853 861 M867,805 A51,51 0,0 1,867 875"/>
+    </group>
 </vector>

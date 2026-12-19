@@ -1,13 +1,13 @@
-# Headlines
+# News Widget
 
 A resizable Android home screen widget for [BBC News Top Stories](https://www.bbc.co.uk/news). It shows headlines, photos, short summaries and publication times in the BBC’s editorial order. This is an independent personal RSS reader and has no affiliation with the BBC.
 
-[Download Headlines.apk](https://github.com/fathern8092/news-widget/releases/latest/download/Headlines.apk) · [All releases and checksums](https://github.com/fathern8092/news-widget/releases)
+[Download News Widget for Android](https://github.com/fathern8092/news-widget/releases/latest/download/Headlines.apk) · [All releases and checksums](https://github.com/fathern8092/news-widget/releases)
 
 ## Install and use
 
 1. Open the signed APK on an Android 8 or newer phone. If Android asks, allow your browser or file manager to install this app.
-2. Open **Headlines** and tap **Add widget**. You can also long-press a blank area of the home screen, choose **Widgets** and drag **Headlines** into place.
+2. Open **News Widget** and tap **Add widget**. You can also long-press a blank area of the home screen, choose **Widgets** and drag **News Widget** into place.
 3. Start with a 4 × 5 space. Long-press the widget to resize it. Swipe vertically to browse. On narrow layouts the widget hides photos to make room for the text.
 4. Tap a headline to open it in the UK BBC News app. When the app cannot handle the link, Android opens the web link with the default handler. The BBC News heading opens the news homepage. The sliders button opens settings.
 
@@ -21,13 +21,13 @@ The app reads the [BBC News RSS feed](https://feeds.bbci.co.uk/news/rss.xml) dir
 
 ## Update
 
-Open **Headlines → Check for updates**. If a newer version is available, tap **Download update** and then **Install update**. On the first update, allow Android to install apps from Headlines and return to confirm installation. Android prompts for confirmation each time. There is no silent installation.
+Open **News Widget → Check for updates**. If a newer version is available, tap **Download update** and then **Install update**. On the first update, allow Android to install apps from News Widget and return to confirm installation. Android prompts for confirmation each time. There is no silent installation.
 
-The app checks the stable GitHub release, file size, SHA-256 digest when available, package ID, increasing version code and signing certificate. It never needs your GitHub login. Keep the installed version if a file fails verification.
+The APK keeps the filename `Headlines.apk` so earlier versions can still find updates. The app checks the stable GitHub release, file size, SHA-256 digest when available, package ID, increasing version code and signing certificate. It never needs your GitHub login. Keep the installed version if a file fails verification.
 
 ## Typography
 
-Open **Headlines → Widget text** to choose a size (Small, Default, Large or XL) and a style (Regular, Bold, Italic or Serif). The preview and all home screen widgets update immediately. Choose **Default** and **Regular** to restore the original appearance. Android’s font size setting still applies.
+Open **News Widget → Widget text** to choose a size (Small, Default, Large or XL) and a style (Regular, Bold, Italic or Serif). The preview and all home screen widgets update immediately. Choose **Default** and **Regular** to restore the original appearance. Android’s font size setting still applies.
 
 The settings screen bundles Latin subsets of [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) under the [SIL Open Font License](app/src/main/assets/licenses/google-sans/OFL.txt). The home screen widget asks Android for the installed `google-sans` family. If the launcher cannot use that family, Android falls back to its default sans serif. Text stays readable by accessibility services and follows the phone’s font size.
 

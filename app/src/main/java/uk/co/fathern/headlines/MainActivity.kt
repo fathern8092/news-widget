@@ -140,7 +140,9 @@ class MainActivity : Activity() {
     }
 
     private fun LinearLayout.header() {
-        val hint = label("Touch and hold a blank area on your home screen, choose Widgets, then drag Headlines into place.", 15, R.color.muted)
+        val appName = getString(R.string.app_name)
+        val stackPin = resources.configuration.run { screenWidthDp < 400 * fontScale }
+        val hint = label("Touch and hold a blank area on your home screen, choose Widgets, then drag $appName into place.", 15, R.color.muted)
         hint.visibility = View.GONE
         hint.setPadding(0, dp(14), 0, 0)
         val pin = button("Add widget") {
@@ -158,15 +160,15 @@ class MainActivity : Activity() {
             addView(View(context).apply { setBackgroundResource(R.drawable.flag) }, dp(5), dp(50))
             addView(column().apply {
                 setPadding(dp(13), 0, dp(6), 0)
-                addView(label("Headlines", 34).apply {
+                addView(label(appName, 32).apply {
                     typeface = resources.getFont(R.font.google_sans_semibold)
                     letterSpacing = -0.03f
                 })
                 addView(label("BBC News · Top Stories", 14, R.color.muted))
             }, weight())
-            if (!narrow) addView(pin)
+            if (!stackPin) addView(pin)
         })
-        if (narrow) addView(pin, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(18) })
+        if (stackPin) addView(pin, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(18) })
         addView(hint)
     }
 
@@ -296,12 +298,12 @@ class MainActivity : Activity() {
         val file = updates.file ?: return
         if (!packageManager.canRequestPackageInstalls()) {
             updates.awaitingPermission = true
-            updates.show("Allow installs from Headlines, then return here.")
+            updates.show("Allow installs from ${getString(R.string.app_name)}, then return here.")
             try {
                 startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
             } catch (_: RuntimeException) {
                 updates.awaitingPermission = false
-                updates.show("Enable ‘Install unknown apps’ for Headlines in Android settings.", true)
+                updates.show("Enable ‘Install unknown apps’ for ${getString(R.string.app_name)} in Android settings.", true)
             }
             return
         }
@@ -352,7 +354,7 @@ class MainActivity : Activity() {
             busy = true
             val target = release
             show(if (target == null) "Checking GitHub for a new version…" else "Downloading ${target.name}…")
-            thread(name = "Headlines update") {
+            thread(name = "App update") {
                 try {
                     val latest = target ?: Updates.check(app)
                     val apk = target?.let {
@@ -363,7 +365,7 @@ class MainActivity : Activity() {
                         release = latest
                         file = apk
                         show(when {
-                            latest == null -> "Headlines is up to date."
+                            latest == null -> "${app.getString(R.string.app_name)} is up to date."
                             apk == null -> "Version ${latest.name} is available."
                             else -> "Version ${latest.name} is ready to install."
                         })

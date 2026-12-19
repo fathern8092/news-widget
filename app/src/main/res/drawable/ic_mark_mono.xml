@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1560" android:viewportHeight="1560">
+    <!-- Themed launchers use only the alpha channel, so cut the details out of the sheet. -->
+    <group android:translateX="140" android:translateY="140">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:strokeLineCap="round"
+            android:pathData="M286,437 V377 A91,91 0,0 1,377 286 H433
+                              M847,286 H903 A91,91 0,0 1,994 377 V437
+                              M994,843 V903 A91,91 0,0 1,903 994 H847
+                              M433,994 H377 A91,91 0,0 1,286 903 V843"/>
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="M388,320 H892 A68,68 0,0 1,960 388 V892 A68,68 0,0 1,892 960 H388 A68,68 0,0 1,320 892 V388 A68,68 0,0 1,388 320 Z
+                              M400,408 h141 v142 h-141 Z M569.5,408 h141 v142 h-141 Z M739,408 h141 v142 h-141 Z
+                              M418,613 H862 Q880,613 880,631 V659 Q880,677 862,677 H418 Q400,677 400,659 V631 Q400,613 418,613 Z
+                              M418,710 H766 Q784,710 784,728 V756 Q784,774 766,774 H418 Q400,774 400,756 V728 Q400,710 418,710 Z
+                              M418,808 H674 Q692,808 692,826 V854 Q692,872 674,872 H418 Q400,872 400,854 V826 Q400,808 418,808 Z
+                              M808,840 a22,22 0,1 0,44 0 a22,22 0,1 0,-44 0
+                              M790,790 A64,64 0,0 0,790 890 L803,874 A44,44 0,0 1,803 806 Z
+                              M870,790 A64,64 0,0 1,870 890 L857,874 A44,44 0,0 0,857 806 Z"/>
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+            android:pathData="@string/launcher_letters"/>
+    </group>
+</vector>

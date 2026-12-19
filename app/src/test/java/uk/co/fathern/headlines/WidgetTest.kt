@@ -3,6 +3,8 @@ package uk.co.fathern.headlines
 import android.appwidget.AppWidgetHostView
 import android.content.Context
 import android.graphics.Typeface
+import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.ColorDrawable
 import android.os.Parcel
 import android.text.Spanned
 import android.text.style.StyleSpan
@@ -26,6 +28,13 @@ class WidgetTest {
     private val story = Story("A news headline", "https://www.bbc.co.uk/news/articles/abc123",
         1000000, null, "The summary gives a little more detail.")
     private fun inflate(view: RemoteViews) = view.apply(context, AppWidgetHostView(context))
+
+    @Test fun launcherUsesFullBleedAdaptiveIcon() {
+        val icon = context.getDrawable(context.applicationInfo.icon) as AdaptiveIconDrawable
+        assertEquals(context.getColor(R.color.launcher_red), (icon.background as ColorDrawable).color)
+        assertNotNull(icon.foreground)
+        assertNotNull(icon.monochrome)
+    }
 
     @Test fun lightPaletteUsesSystemColours() {
         RuntimeEnvironment.setQualifiers("+notnight")
@@ -64,6 +73,10 @@ class WidgetTest {
         try {
             val root = controller.get().findViewById<FrameLayout>(android.R.id.content)
             val hits = arrayListOf<View>()
+            assertEquals("News Widget", context.applicationInfo.loadLabel(context.packageManager).toString())
+            root.findViewsWithText(hits, "News Widget", View.FIND_VIEWS_WITH_TEXT)
+            assertEquals(1, hits.size)
+            hits.clear()
             root.findViewsWithText(hits, "Check for updates", View.FIND_VIEWS_WITH_TEXT)
             assertEquals(1, hits.size)
             assertEquals(30, WidgetSettings.interval(context))
