@@ -20,6 +20,7 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.RemoteViews
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
@@ -58,16 +59,50 @@ class MainActivity : Activity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
         }
+        val preview = FrameLayout(this)
+        fun showPreview(text: WidgetText) {
+            val sample = RemoteViews(packageName, R.layout.story)
+            text.story(sample, "Northern lights brighten the night sky",
+                "Stargazers share photos from across the UK.", "5m ago")
+            sample.setViewVisibility(R.id.photo, View.GONE)
+            sample.setViewVisibility(R.id.summary, if (WidgetSettings.summaries(this)) View.VISIBLE else View.GONE)
+            if (preview.childCount == 0) preview.addView(sample.apply(this, preview))
+            else sample.reapply(this, preview.getChildAt(0))
+        }
         val content = column().apply {
             setPadding(dp(20), dp(30), dp(20), dp(32))
             header()
             group("Appearance") {
                 toggle("Photos", WidgetSettings.photos(context)) { WidgetSettings.setPhotos(context, it) }
                 addView(View(context).apply { setBackgroundColor(getColor(R.color.rule)) }, MATCH_PARENT, dp(1))
-                toggle("Short summaries", WidgetSettings.summaries(context)) { WidgetSettings.setSummaries(context, it) }
+                toggle("Short summaries", WidgetSettings.summaries(context)) {
+                    WidgetSettings.setSummaries(context, it)
+                    showPreview(WidgetSettings.text(context))
+                }
+            }
+            group("Widget text") {
+                var text = WidgetSettings.text(context)
+                fun change(value: WidgetText) {
+                    text = value
+                    WidgetSettings.setText(context, text)
+                    showPreview(text)
+                }
+                addView(label("Size", 16).apply { setPadding(0, dp(6), 0, 0) })
+                choices(WidgetText.Size.entries.map { it to it.label }, text.size) {
+                    change(text.copy(size = it))
+                }
+                addView(label("Style", 16).apply { setPadding(0, dp(16), 0, 0) })
+                choices(WidgetText.Style.entries.map { it to it.label }, text.style) {
+                    change(text.copy(style = it))
+                }
+                addView(label("Preview", 14, R.color.muted).apply { setPadding(0, dp(16), 0, dp(6)) })
+                preview.background = shape(R.color.canvas, 12)
+                addView(preview, MATCH_PARENT, WRAP_CONTENT)
+                showPreview(text)
             }
             group("Refresh interval") {
-                intervals()
+                choices(listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour", 0 to "Manual"),
+                    WidgetSettings.interval(context)) { WidgetSettings.setInterval(context, it) }
                 feedStatus = label("", 14, R.color.muted)
                 refreshButton = button("Refresh now") { WidgetSettings.refresh(context) }.apply {
                     val icon = getDrawable(R.drawable.ic_refresh)?.mutate()
@@ -166,31 +201,32 @@ class MainActivity : Activity() {
         }, MATCH_PARENT, WRAP_CONTENT)
     }
 
-    private fun LinearLayout.intervals() {
-        val buttons = mutableMapOf<Int, Button>()
-        fun select(value: Int) = buttons.forEach { (minutes, choice) ->
-            choice.isSelected = minutes == value
+    private fun <T> LinearLayout.choices(options: List<Pair<T, String>>, selected: T, save: (T) -> Unit) {
+        val buttons = mutableMapOf<T, Button>()
+        fun select(value: T) = buttons.forEach { (key, choice) ->
+            choice.isSelected = key == value
             choice.background = ripple(if (choice.isSelected) R.color.paper else R.color.canvas)
             choice.setTextColor(getColor(if (choice.isSelected) R.color.accent else R.color.muted))
         }
-        val choices = listOf(15 to "15 min", 30 to "30 min", 60 to "1 hour", 0 to "Manual")
         addView(column().apply {
             background = shape(R.color.canvas, 12)
             setPadding(dp(4), dp(4), dp(4), dp(4))
-            choices.chunked(if (narrow) 2 else 4).forEach { options ->
+            options.chunked(if (narrow) 2 else 4).forEach { line ->
                 addView(row().apply {
-                    options.forEach { (minutes, title) ->
+                    line.forEach { (value, title) ->
                         val choice = button(title) {
-                            WidgetSettings.setInterval(context, minutes)
-                            select(minutes)
+                            if (buttons[value]?.isSelected != true) {
+                                save(value)
+                                select(value)
+                            }
                         }.apply { setPadding(dp(2), 0, dp(2), 0) }
-                        buttons[minutes] = choice
+                        buttons[value] = choice
                         addView(choice, weight())
                     }
                 })
             }
         }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(6) })
-        select(WidgetSettings.interval(context))
+        select(selected)
     }
 
     private fun column() = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

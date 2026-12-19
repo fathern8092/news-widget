@@ -87,13 +87,14 @@ class NewsWidget : AppWidgetProvider() {
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                 (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
             remote.setPendingIntentTemplate(R.id.stories, PendingIntent.getActivity(c, 4, tap, flags))
-            remote.setTextViewText(R.id.status, WidgetSettings.status(c))
+            val text = WidgetSettings.text(c)
+            val empty = c.getString(if (WidgetSettings.failed(c)) R.string.retry else R.string.loading)
+            text.widget(remote, c.getString(R.string.source), WidgetSettings.status(c), empty)
             remote.setViewVisibility(R.id.status, if (compact) View.INVISIBLE else View.VISIBLE)
-            remote.setTextViewText(R.id.empty, c.getString(if (WidgetSettings.failed(c)) R.string.retry else R.string.loading))
             remote.setEmptyView(R.id.stories, R.id.empty)
             if (Build.VERSION.SDK_INT >= 31) {
                 val rows = RemoteViews.RemoteCollectionItems.Builder().setHasStableIds(true).setViewTypeCount(1)
-                items.forEach { story -> rows.addItem(story.id(), row(c, story, compact)) }
+                items.forEach { story -> rows.addItem(story.id(), row(c, story, compact, text)) }
                 remote.setRemoteAdapter(R.id.stories, rows.build())
             } else {
                 // Intent comparison ignores extras. Use a separate adapter for narrow widgets.
@@ -103,9 +104,11 @@ class NewsWidget : AppWidgetProvider() {
             return remote
         }
 
-        internal fun row(c: Context, story: Story, compact: Boolean): RemoteViews {
+        internal fun row(c: Context, story: Story, compact: Boolean,
+                         text: WidgetText = WidgetSettings.text(c)): RemoteViews {
             val remote = RemoteViews(c.packageName, R.layout.story)
-            remote.setTextViewText(R.id.headline, story.title)
+            val age = age(story.published, System.currentTimeMillis(), WidgetSettings.interval(c) == 0)
+            text.story(remote, story.title, story.summary, age)
             val colour = if (ReadStories.contains(c, story.url)) R.color.muted else R.color.ink
             if (Build.VERSION.SDK_INT >= 31) {
                 // Resolve the colour in the launcher when it applies the current wallpaper palette.
@@ -113,11 +116,8 @@ class NewsWidget : AppWidgetProvider() {
             } else {
                 remote.setTextColor(R.id.headline, c.getColor(colour))
             }
-            remote.setTextViewText(R.id.summary, story.summary)
             remote.setViewVisibility(R.id.summary, if (WidgetSettings.summaries(c) &&
                 story.summary.isNotBlank() && story.summary != story.title) View.VISIBLE else View.GONE)
-            val age = age(story.published, System.currentTimeMillis(), WidgetSettings.interval(c) == 0)
-            remote.setTextViewText(R.id.age, age)
             remote.setViewVisibility(R.id.age, if (age.isEmpty()) View.GONE else View.VISIBLE)
             val image = if (!compact && WidgetSettings.photos(c)) Feed.image(c, story) else null
             remote.setViewVisibility(R.id.photo, if (image == null) View.GONE else View.VISIBLE)

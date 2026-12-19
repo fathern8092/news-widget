@@ -27,6 +27,8 @@ The app checks the stable GitHub release, file size, SHA-256 digest when availab
 
 ## Typography
 
+Open **Headlines → Widget text** to choose a size (Small, Default, Large or XL) and a style (Regular, Bold, Italic or Serif). The preview and all home screen widgets update immediately. Choose **Default** and **Regular** to restore the original appearance. Android’s font size setting still applies.
+
 The settings screen bundles Latin subsets of [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) under the [SIL Open Font License](app/src/main/assets/licenses/google-sans/OFL.txt). The home screen widget asks Android for the installed `google-sans` family. If the launcher cannot use that family, Android falls back to its default sans serif. Text stays readable by accessibility services and follows the phone’s font size.
 
 ## Development

@@ -3,12 +3,15 @@
     android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp"
     android:paddingEnd="5dp" android:minHeight="52dp">
     <FrameLayout android:layout_width="4dp" android:layout_height="19dp" android:layout_marginEnd="8dp" android:background="@drawable/flag"/>
-    <TextView android:id="@+id/source" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:minHeight="48dp" style="@style/WidgetBody"
-        android:text="@string/source" android:textColor="@color/ink" android:textSize="16sp"/>
-    <TextView android:id="@+id/status" style="@style/WidgetBody" android:layout_width="0dp" android:layout_height="wrap_content"
-        android:layout_weight="1" android:gravity="end" android:paddingHorizontal="5dp"
-        android:ellipsize="end" android:maxLines="1" android:textColor="@color/muted" android:textSize="12sp"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/source" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:minHeight="48dp" style="@style/WidgetBody"
+            android:text="@string/source" android:textColor="@color/ink" android:textSize="16sp"/>
+        <TextView android:id="@+id/status" style="@style/WidgetBody" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:gravity="end" android:paddingHorizontal="5dp"
+            android:ellipsize="end" android:maxLines="1" android:textColor="@color/muted" android:textSize="12sp"/>
+    </LinearLayout>
     <ImageView android:id="@+id/refresh" android:layout_width="44dp" android:layout_height="48dp"
         android:background="?android:attr/selectableItemBackgroundBorderless" android:scaleType="center"
         android:src="@drawable/ic_refresh" android:contentDescription="@string/refresh"/>

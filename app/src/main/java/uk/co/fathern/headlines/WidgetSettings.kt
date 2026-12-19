@@ -16,6 +16,22 @@ object WidgetSettings {
     fun photos(context: Context) = prefs(context).getBoolean("photos", true)
     fun summaries(context: Context) = prefs(context).getBoolean("summaries", true)
 
+    internal fun text(context: Context): WidgetText {
+        val prefs = prefs(context)
+        val size = prefs.getString("textSize", null)
+        val style = prefs.getString("textStyle", null)
+        return WidgetText(
+            WidgetText.Size.entries.firstOrNull { it.name == size } ?: WidgetText.Size.DEFAULT,
+            WidgetText.Style.entries.firstOrNull { it.name == style } ?: WidgetText.Style.REGULAR
+        )
+    }
+
+    internal fun setText(context: Context, text: WidgetText) {
+        prefs(context).edit().putString("textSize", text.size.name)
+            .putString("textStyle", text.style.name).apply()
+        NewsWidget.render(context)
+    }
+
     fun setInterval(context: Context, minutes: Int) {
         require(minutes in listOf(0, 15, 30, 60))
         prefs(context).edit().putInt("minutes", minutes).apply()

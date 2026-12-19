@@ -2,6 +2,12 @@ package uk.co.fathern.headlines
 
 import android.appwidget.AppWidgetHostView
 import android.content.Context
+import android.graphics.Typeface
+import android.os.Parcel
+import android.text.Spanned
+import android.text.style.StyleSpan
+import android.text.style.TypefaceSpan
+import android.util.TypedValue
 import android.view.View
 import android.widget.*
 import org.junit.Assert.*
@@ -45,12 +51,16 @@ class WidgetTest {
         assertEquals(context.getColor(muted), headlineColour())
     }
 
-    @Test fun settingsLaunchWithDefaultOptions() {
+    private fun launchSettings() = run {
         // Robolectric skips automatic startup providers for this application.
         if (!androidx.work.WorkManager.isInitialized()) {
             androidx.work.WorkManager.initialize(context, androidx.work.Configuration.Builder().build())
         }
-        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        Robolectric.buildActivity(MainActivity::class.java).setup()
+    }
+
+    @Test fun settingsLaunchWithDefaultOptions() {
+        val controller = launchSettings()
         try {
             val root = controller.get().findViewById<FrameLayout>(android.R.id.content)
             val hits = arrayListOf<View>()
@@ -64,6 +74,82 @@ class WidgetTest {
             hits.single().performClick()
             assertEquals(0, WidgetSettings.interval(context))
         } finally { controller.pause().stop().destroy() }
+    }
+
+    private fun sp(value: Int) = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_SP, value.toFloat(), context.resources.displayMetrics)
+
+    @Test fun textChoicesUpdatePreviewAndSurviveRecreation() {
+        val controller = launchSettings()
+        fun choice(label: String): View {
+            val hits = arrayListOf<View>()
+            controller.get().findViewById<View>(android.R.id.content)
+                .findViewsWithText(hits, label, View.FIND_VIEWS_WITH_TEXT)
+            return hits.single()
+        }
+        fun preview() = controller.get().findViewById<TextView>(R.id.headline)
+        try {
+            assertTrue(choice("Default").isSelected)
+            assertTrue(choice("Regular").isSelected)
+            assertEquals(sp(14), preview().textSize, 0.1f)
+            choice("Large").performClick()
+            choice("Bold").performClick()
+            assertEquals(sp(16), preview().textSize, 0.1f)
+            val title = preview().text as Spanned
+            assertEquals(Typeface.BOLD, title.getSpans(0, title.length, StyleSpan::class.java).single().style)
+            choice("Short summaries").performClick()
+            assertEquals(View.GONE, controller.get().findViewById<View>(R.id.summary).visibility)
+            controller.recreate()
+            assertTrue(choice("Large").isSelected)
+            assertTrue(choice("Bold").isSelected)
+            val row = inflate(NewsWidget.row(context, story, true))
+            assertEquals(preview().textSize, row.findViewById<TextView>(R.id.headline).textSize, 0.1f)
+            choice("Regular").performClick()
+            choice("Default").performClick()
+            assertEquals(WidgetText(), WidgetSettings.text(context))
+            assertEquals(sp(14), preview().textSize, 0.1f)
+        } finally { controller.pause().stop().destroy() }
+    }
+
+    @Test fun stylesSurviveDeliveryToLauncherAndRecycledRows() {
+        val row = inflate(NewsWidget.row(context, story, false))
+        for (style in listOf(WidgetText.Style.BOLD, WidgetText.Style.ITALIC,
+                WidgetText.Style.SERIF, WidgetText.Style.REGULAR)) {
+            WidgetSettings.setText(context, WidgetText(WidgetText.Size.SMALL, style))
+            val parcel = Parcel.obtain()
+            try {
+                NewsWidget.row(context, story, false).writeToParcel(parcel, 0)
+                parcel.setDataPosition(0)
+                RemoteViews.CREATOR.createFromParcel(parcel).reapply(context, row)
+            } finally { parcel.recycle() }
+            for (id in listOf(R.id.headline, R.id.summary, R.id.age)) {
+                val view = row.findViewById<TextView>(id)
+                assertEquals(sp(if (id == R.id.headline) 13 else 11), view.textSize, 0.1f)
+                val text = android.text.SpannedString(view.text)
+                val weights = text.getSpans(0, text.length, StyleSpan::class.java)
+                val families = text.getSpans(0, text.length, TypefaceSpan::class.java)
+                when (style) {
+                    WidgetText.Style.BOLD -> assertEquals(Typeface.BOLD, weights.single().style)
+                    WidgetText.Style.ITALIC -> assertEquals(Typeface.ITALIC, weights.single().style)
+                    WidgetText.Style.SERIF -> assertEquals("serif", families.single().family)
+                    WidgetText.Style.REGULAR -> assertTrue(weights.isEmpty() && families.isEmpty())
+                }
+            }
+        }
+    }
+
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun extraLargeTextLeavesRoomForControlsOnNarrowWidgets() {
+        WidgetSettings.setText(context, WidgetText(WidgetText.Size.EXTRA_LARGE, WidgetText.Style.BOLD))
+        val widget = inflate(NewsWidget.views(context, emptyList(), true))
+        val width = (220 * context.resources.displayMetrics.density).toInt()
+        widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY))
+        widget.layout(0, 0, width, width)
+        assertEquals(sp(20), widget.findViewById<TextView>(R.id.source).textSize, 0.1f)
+        val settings = widget.findViewById<View>(R.id.preferences)
+        assertTrue(settings.width > 0 && settings.right <= width)
+        assertTrue(widget.findViewById<View>(R.id.refresh).right <= settings.left)
     }
 
     @Test fun widgetInflatesAsRemoteViewsWithAnEmptyAndAPopulatedList() {
