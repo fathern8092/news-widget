@@ -11,6 +11,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w412dp-h915dp-xxhdpi")
@@ -72,6 +73,26 @@ class WidgetTest {
         val widget = inflate(NewsWidget.views(context, items, false))
         assertEquals(2, widget.findViewById<ListView>(R.id.stories).adapter.count)
         assertEquals("BBC News", widget.findViewById<TextView>(R.id.source).text.toString())
+    }
+
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun headlineWrapsBesidePhotoWithoutTruncation() {
+        val title = "Less than half of voters back Burnham bid to abolish House of Lords"
+        val row = inflate(NewsWidget.row(context, story.copy(title = title), false))
+        row.findViewById<ImageView>(R.id.photo).visibility = View.VISIBLE
+        val headline = row.findViewById<TextView>(R.id.headline)
+        assertFalse(headline.typeface.isBold)
+        for (widthDp in listOf(408, 280)) {
+            val width = (widthDp * context.resources.displayMetrics.density).toInt()
+            row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+            row.layout(0, 0, width, row.measuredHeight)
+            val layout = headline.layout
+            if (widthDp == 408) assertEquals(2, layout.lineCount)
+            else assertTrue(layout.lineCount > 2)
+            assertEquals(title.length, layout.getLineEnd(layout.lineCount - 1))
+            assertTrue(layout.height <= headline.height)
+        }
     }
 
     @Test fun rowsHandleMissingPhotosAndSummaryToggle() {

@@ -4,9 +4,6 @@
     <style name="WidgetBody">
         <item name="android:fontFamily">google-sans</item>
         <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0</item>
     </style>
-    <style name="WidgetHeading" parent="WidgetBody">
-        <item name="android:textStyle">bold</item>
-    </style>
-    <style name="WidgetTime" parent="WidgetBody"/>
 </resources>

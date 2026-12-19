@@ -6,16 +6,15 @@
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:orientation="vertical">
             <TextView android:id="@+id/headline" android:layout_width="match_parent" android:layout_height="wrap_content"
-                style="@style/WidgetHeading" android:textSize="16sp"
-                android:textColor="@color/ink" android:letterSpacing="-0.01"
-                android:includeFontPadding="false" android:lineSpacingExtra="1dp"/>
+                style="@style/WidgetBody" android:textSize="14sp"
+                android:textColor="@color/ink" android:includeFontPadding="false"/>
             <TextView android:id="@+id/summary" style="@style/WidgetBody" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textColor="@color/muted" android:layout_marginTop="5dp" android:textSize="13sp"
+                android:textColor="@color/muted" android:layout_marginTop="5dp" android:textSize="12sp"
                 android:includeFontPadding="false" android:maxLines="3" android:ellipsize="end"
                 android:lineSpacingExtra="1dp"/>
             <TextView android:id="@+id/age" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:includeFontPadding="false" android:textSize="12sp" android:layout_marginTop="7dp"
-                android:textColor="@color/muted" style="@style/WidgetTime"/>
+                android:textColor="@color/muted" style="@style/WidgetBody"/>
         </LinearLayout>
         <ImageView android:id="@+id/photo" android:layout_width="96dp" android:layout_height="77dp"
             android:layout_marginStart="13dp" android:layout_marginTop="2dp" android:scaleType="centerCrop"

@@ -1,8 +1,0 @@
-<resources>
-    <style name="WidgetHeading" parent="WidgetBody">
-        <item name="android:textFontWeight">600</item>
-    </style>
-    <style name="WidgetTime" parent="WidgetBody">
-        <item name="android:textFontWeight">500</item>
-    </style>
-</resources>
