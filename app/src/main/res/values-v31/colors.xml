@@ -1,0 +1,11 @@
+<resources>
+    <color name="paper">@android:color/system_accent2_50</color>
+    <color name="ink">@android:color/system_neutral1_900</color>
+    <color name="muted">@android:color/system_neutral2_700</color>
+    <color name="rule">@android:color/system_accent2_200</color>
+    <color name="accent">@android:color/system_accent1_600</color>
+    <color name="canvas">@android:color/system_neutral2_100</color>
+    <color name="soft">@android:color/system_accent1_100</color>
+    <color name="on_action">@android:color/system_accent1_0</color>
+    <color name="action">@color/accent</color>
+</resources>

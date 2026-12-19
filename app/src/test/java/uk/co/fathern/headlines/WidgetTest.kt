@@ -20,6 +20,30 @@ class WidgetTest {
         1000000, null, "The summary gives a little more detail.")
     private fun inflate(view: RemoteViews) = view.apply(context, AppWidgetHostView(context))
 
+    @Test fun lightPaletteUsesSystemColours() {
+        RuntimeEnvironment.setQualifiers("+notnight")
+        checkPalette(android.R.color.system_accent2_50, android.R.color.system_accent1_600,
+            android.R.color.system_neutral1_900, android.R.color.system_neutral2_700)
+    }
+
+    @Test fun darkPaletteUsesSystemColours() {
+        RuntimeEnvironment.setQualifiers("+night")
+        checkPalette(android.R.color.system_accent2_900, android.R.color.system_accent1_200,
+            android.R.color.system_neutral1_50, android.R.color.system_neutral2_200)
+    }
+
+    private fun checkPalette(paper: Int, action: Int, ink: Int, muted: Int) {
+        val widget = inflate(NewsWidget.views(context, emptyList(), false))
+        val background = widget.background as android.graphics.drawable.GradientDrawable
+        assertEquals(context.getColor(paper), background.color!!.defaultColor)
+        assertEquals(context.getColor(action), context.getColor(R.color.action))
+        fun headlineColour() = inflate(NewsWidget.row(context, story, true))
+            .findViewById<TextView>(R.id.headline).currentTextColor
+        assertEquals(context.getColor(ink), headlineColour())
+        ReadStories.mark(context, story.url)
+        assertEquals(context.getColor(muted), headlineColour())
+    }
+
     @Test fun settingsLaunchWithDefaultOptions() {
         // Robolectric skips automatic startup providers for this application.
         if (!androidx.work.WorkManager.isInitialized()) {

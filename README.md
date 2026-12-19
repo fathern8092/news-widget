@@ -11,6 +11,8 @@ A resizable Android home screen widget for [BBC News Top Stories](https://www.bb
 3. Start with a 4 × 5 space. Long-press the widget to resize it. Swipe vertically to browse. On narrow layouts the widget hides photos to make room for the text.
 4. Tap a headline to open it in the UK BBC News app. When the app cannot handle the link, Android opens the web link with the default handler. The BBC News heading opens the news homepage. The sliders button opens settings.
 
+On Android 12 and newer, the widget and settings automatically follow your system colour palette and light or dark mode. Older versions keep the original light and dark colours.
+
 ## Refresh
 
 The circular arrow fetches the feed immediately. Background refresh defaults to 30 minutes. Choose 15 minutes, 30 minutes, 1 hour or Manual. Android may delay scheduled work to conserve power. The first widget fetches the feed if the cache is empty. Manual mode keeps the last successful list until refresh. Automatic refresh stops when you remove the last widget. Settings apply to all copies of the widget.

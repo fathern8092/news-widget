@@ -6,7 +6,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.net.Uri
@@ -117,8 +116,8 @@ class MainActivity : Activity() {
             }.getOrDefault(false)
             hint.visibility = if (requested) View.GONE else View.VISIBLE
         }.apply {
-            setTextColor(Color.WHITE)
-            background = ripple(R.color.brand)
+            setTextColor(getColor(R.color.on_action))
+            background = ripple(R.color.action)
         }
         addView(row().apply {
             addView(View(context).apply { setBackgroundResource(R.drawable.flag) }, dp(5), dp(50))

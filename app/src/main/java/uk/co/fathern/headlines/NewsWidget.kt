@@ -106,7 +106,13 @@ class NewsWidget : AppWidgetProvider() {
         internal fun row(c: Context, story: Story, compact: Boolean): RemoteViews {
             val remote = RemoteViews(c.packageName, R.layout.story)
             remote.setTextViewText(R.id.headline, story.title)
-            if (ReadStories.contains(c, story.url)) remote.setTextColor(R.id.headline, c.getColor(R.color.muted))
+            val colour = if (ReadStories.contains(c, story.url)) R.color.muted else R.color.ink
+            if (Build.VERSION.SDK_INT >= 31) {
+                // Resolve the colour in the launcher when it applies the current wallpaper palette.
+                remote.setColor(R.id.headline, "setTextColor", colour)
+            } else {
+                remote.setTextColor(R.id.headline, c.getColor(colour))
+            }
             remote.setTextViewText(R.id.summary, story.summary)
             remote.setViewVisibility(R.id.summary, if (WidgetSettings.summaries(c) &&
                 story.summary.isNotBlank() && story.summary != story.title) View.VISIBLE else View.GONE)
